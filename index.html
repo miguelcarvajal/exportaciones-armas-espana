@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exportaciones de armas de España - 2024 S1</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <style>
+        :root {
+            --color-conflicto: #E74C3C;
+            --color-tension: #F39C12;
+            --color-sin-conflicto: #3498DB;
+            --color-post-conflicto: #95A5A6;
+            --color-otros: #9B59B6;
+            --bg-sidebar: #FFFFFF;
+            --border-color: #EAEAEA;
+            --text-main: #333333;
+            --text-muted: #666666;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #sidebar {
+            width: 320px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-header {
+            padding: 24px 20px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-header h1 {
+            font-family: Georgia, serif;
+            font-size: 1.5rem;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            color: #111;
+        }
+
+        .sidebar-header p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-content {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .kpi-box {
+            background-color: #f8f9fa;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .kpi-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-value {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #111;
+        }
+
+        .kpi-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .filters-section {
+            margin-top: 24px;
+        }
+
+        .filters-section h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            font-family: Georgia, serif;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .filter-item input[type="checkbox"] {
+            margin-right: 10px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .color-legend {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background-color: #fafafa;
+        }
+
+        #map {
+            flex-grow: 1;
+            height: 100%;
+        }
+
+        /* Leaflet popups */
+        .leaflet-popup-content-wrapper {
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .leaflet-popup-content {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 16px;
+            min-width: 220px;
+        }
+
+        .popup-title {
+            font-family: Georgia, serif;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+
+        .popup-subtitle {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 12px;
+        }
+
+        .popup-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .popup-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .popup-value {
+            text-align: right;
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        .popup-tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        /* Animations */
+        path.leaflet-interactive {
+            transition: fill-opacity 0.3s ease, stroke-opacity 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            #sidebar {
+                width: 100%;
+                height: 40vh;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            #map {
+                height: 60vh;
+            }
+            .sidebar-content {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            .kpi-box {
+                flex: 1;
+                min-width: 140px;
+                margin-bottom: 0;
+            }
+            .filters-section {
+                width: 100%;
+                margin-top: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <div class="sidebar-header">
+            <h1>Exportaciones de armas de España</h1>
+            <p>Primer semestre 2024</p>
+        </div>
+        
+        <div class="sidebar-content">
+            <div class="kpi-box">
+                <div class="kpi-title">Total Exportado</div>
+                <div class="kpi-value" id="kpi-total">0 €</div>
+            </div>
+            
+            <div class="kpi-box" style="display: flex; gap: 16px;">
+                <div style="flex:1;">
+                    <div class="kpi-title">Destinos</div>
+                    <div class="kpi-value" id="kpi-paises">0</div>
+                </div>
+                <div style="flex:1;">
+                    <div class="kpi-title">A zonas en conflicto</div>
+                    <div class="kpi-value" id="kpi-conflicto">0%</div>
+                </div>
+            </div>
+
+            <div class="kpi-box">
+                <div class="kpi-title">Principal Destino</div>
+                <div class="kpi-value" id="kpi-top-pais" style="font-size: 1.2rem; font-family: inherit;">-</div>
+                <div class="kpi-subtitle" id="kpi-top-valor">- €</div>
+            </div>
+
+            <div class="filters-section">
+                <h3>Situación del país</h3>
+                <div id="filters">
+                    <!-- Filters will be generated dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            Datos: Secretaría de Estado de Comercio, Informe semestral 2024-I | Elaboración propia
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <script>
+        // Coordenadas de países
+        const countryCoords = {
+            "ALEMANIA": [51.165691, 10.451526],
+            "FRANCIA": [46.227638, 2.213749],
+            "GRAN BRETAÑA": [55.378051, -3.435973],
+            "UCRANIA": [48.379433, 31.16558],
+            "LUXEMBURGO": [49.815273, 6.129583],
+            "INDIA": [20.593684, 78.96288],
+            "BRUNEI": [4.535277, 114.727669],
+            "ARABIA SAUDÍ": [23.885942, 45.079162],
+            "POLONIA": [51.919438, 19.145136],
+            "CANADÁ": [56.130366, -106.346771],
+            "EMIRATOS ÁRABES UNIDOS": [23.424076, 53.847818],
+            "ITALIA": [41.87194, 12.56738],
+            "TURQUÍA": [38.963745, 35.243322],
+            "ESTONIA": [58.595272, 25.013607],
+            "ESLOVAQUIA": [48.669026, 19.699024],
+            "PORTUGAL": [39.399872, -8.224454],
+            "ESTADOS UNIDOS": [37.09024, -95.712891],
+            "COREA DEL SUR": [35.907757, 127.766922],
+            "SUECIA": [60.128161, 18.643501],
+            "OMÁN": [21.512583, 55.923255],
+            "RUMANIA": [45.943161, 24.96676],
+            "AUSTRALIA": [-25.274398, 133.775136],
+            "FILIPINAS": [12.879721, 121.774017],
+            "SINGAPUR": [1.352083, 103.819836],
+            "BÉLGICA": [50.503887, 4.469936],
+            "JAPÓN": [36.204824, 138.252924],
+            "MARRUECOS": [31.791702, -7.09262],
+            "NORUEGA": [60.472024, 8.468946],
+            "FINLANDIA": [61.92411, 25.748151],
+            "BRASIL": [-14.235004, -51.92528],
+            "PAKISTÁN": [30.375321, 69.345116],
+            "SUIZA": [46.818188, 8.227512],
+            "KENIA": [-0.023559, 37.906193],
+            "EGIPTO": [26.820553, 30.802498],
+            "ARGELIA": [28.033886, 1.659626],
+            "REPÚBLICA CHECA": [49.817492, 15.472962],
+            "JORDANIA": [31.240156, 36.5115],
+            "REP. DOMINICANA": [18.735693, -70.162651],
+            "IRLANDA": [53.41291, -8.24389],
+            "GRECIA": [39.074208, 21.824312],
+            "LETONIA": [56.879635, 24.603189],
+            "MÉXICO": [23.634501, -102.552784],
+            "CHILE": [-35.675147, -71.542969],
+            "COLOMBIA": [4.570868, -74.297333],
+            "ESLOVENIA": [46.151241, 14.995463],
+            "AUSTRIA": [47.516231, 14.550072],
+            "SURINAM": [3.919305, -56.027783],
+            "ISRAEL": [31.046051, 34.851612],
+            "BURKINA FASO": [12.238333, -1.561593],
+            "VIETNAM": [14.058324, 108.277199],
+            "GEORGIA": [42.315407, 43.356892],
+            "GHANA": [7.946527, -1.023194],
+            "PAISES BAJOS": [52.132633, 5.291266],
+            "COSTA DE MARFIL": [7.539989, -5.54708],
+            "GABÓN": [-0.803689, 11.609444],
+            "MALI": [17.570692, -3.996166],
+            "SERBIA": [44.016521, 21.005859],
+            "IRLANDA DEL NORTE": [54.787715, -6.492314],
+            "TAILANDIA": [15.870032, 100.992541],
+            "RUANDA": [-1.940278, 29.873888],
+            "SENEGAL": [14.497401, -14.452362],
+            "KAZAJSTÁN": [48.019573, 66.923684],
+            "BOTSUANA": [-22.328474, 24.684866],
+            "LITUANIA": [55.169438, 23.881275],
+            "TÚNEZ": [33.886917, 9.537499],
+            "CATAR": [25.354826, 51.183884],
+            "UZBEKISTÁN": [41.377491, 64.585262],
+            "ECUADOR": [-1.831239, -78.183406],
+            "BULGARIA": [42.733883, 25.48583],
+            "AZERBAIYÁN": [40.143105, 47.576927],
+            "POLINESIA FRANCESA": [-17.679742, -149.406843],
+            "ERITREA": [15.179384, 39.782334],
+            "MALAWI": [-13.254308, 34.301525],
+            "CROACIA": [45.1, 15.2],
+            "TOGO": [8.619543, 0.824782],
+            "URUGUAY": [-32.522779, -55.765835],
+            "NUEVA ZELANDA": [-40.900557, 174.885971],
+            "BANGLADESH": [23.684994, 90.356331],
+            "NUEVA CALEDONIA": [-20.904305, 165.618042],
+            "PANAMÁ": [8.537981, -80.782127],
+            "GROENLANDIA": [71.706936, -42.604303],
+            "INDONESIA": [-0.789275, 113.921327],
+            "ANDORRA": [42.506285, 1.521801],
+            "R. UNIDO (GIBRALTAR)": [36.140751, -5.353585],
+            "DINAMARCA": [56.26392, 9.501785],
+            "ISLANDIA": [64.963051, -19.020835],
+            "ANGOLA": [-11.202692, 17.873887]
+        };
+
+        // Configuration
+        const MAP_STYLES = {
+            'Conflicto armado activo': { color: '#E74C3C', id: 'conflicto' },
+            'Tensión/crisis': { color: '#F39C12', id: 'tension' },
+            'Sin conflicto registrado': { color: '#3498DB', id: 'sin-conflicto' },
+            'Post-conflicto': { color: '#95A5A6', id: 'post-conflicto' },
+            'Otros/Sin clasificar': { color: '#9B59B6', id: 'otros' }
+        };
+
+        // Formato numérico
+        const formatEuro = (value) => {
+            return new Intl.NumberFormat('es-ES', { 
+                style: 'currency', 
+                currency: 'EUR',
+                maximumFractionDigits: 0
+            }).format(value);
+        };
+
+        const formatPercent = (value) => {
+            if (!value) return '-';
+            return parseFloat(value).toLocaleString('es-ES') + '%';
+        };
+
+        // Classify conflict status
+        const classifyConflict = (situacion) => {
+            if (!situacion) return 'Otros/Sin clasificar';
+            const s = situacion.trim();
+            if (s === 'Conflicto armado activo') return 'Conflicto armado activo';
+            if (s.toLowerCase().includes('tensión')) return 'Tensión/crisis';
+            if (s.toLowerCase().includes('post-conflicto')) return 'Post-conflicto';
+            if (s === 'Sin conflicto registrado') return 'Sin conflicto registrado';
+            return 'Otros/Sin clasificar';
+        };
+
+        // Init map
+        const map = L.map('map', {
+            center: [20, 0],
+            zoom: 2,
+            minZoom: 2,
+            maxBounds: [[-90, -180], [90, 180]]
+        });
+
+        // Add CartoDB Positron tiles
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 20
+        }).addTo(map);
+
+        let exportData = [];
+        let markers = [];
+        let activeCategories = new Set(Object.keys(MAP_STYLES));
+
+        // Scale functions
+        const calcRadius = (value, minVal, maxVal) => {
+            if (!value || value <= 0) return 5;
+            // Logarithmic scale mapping
+            const minR = 5;
+            const maxR = 40;
+            const logMin = Math.log(minVal > 0 ? minVal : 1);
+            const logMax = Math.log(maxVal);
+            const logVal = Math.log(value);
+            
+            // Avoid division by zero if all values are identical
+            if (logMax === logMin) return minR;
+            
+            const radius = minR + ((logVal - logMin) / (logMax - logMin)) * (maxR - minR);
+            return Math.max(minR, Math.min(maxR, radius));
+        };
+
+        // Parse CSV text and load map
+        async function loadData() {
+            try {
+                const text = `pais_destino,bloque,exportaciones_realizadas_euros,exportaciones_autorizadas_euros,pct_autorizado_ejecutado,usuario_final_principal,pct_ffaa,situacion_conflicto,periodo,fuente
+ALEMANIA,UE OTAN,575579408,1339665801,43.0,FFAA,90.8,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+FRANCIA,UE OTAN,338883721,906815456,37.4,FFAA,97.3,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+GRAN BRETAÑA,OTAN (no UE),184542838,2074598713,8.9,FFAA,70.2,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+UCRANIA,Otros,130093225,270787211,48.0,FFAA,88.3,Conflicto armado activo,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+LUXEMBURGO,UE OTAN,129212556,1600000,8075.8,FFAA,100.0,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+INDIA,Otros,84784796,7586419,1117.6,FFAA,88.8,Tensión (Cachemira),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BRUNEI,Otros,79483157,15000000,529.9,FFAA,100.0,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ARABIA SAUDÍ,Otros,50085790,198011474,25.3,FFAA,99.2,Tensión regional (Yemen),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+POLONIA,UE OTAN,39285187,283736640,13.8,FFAA,97.2,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+CANADÁ,OTAN (no UE),38525327,536404,7182.1,FFAA,94.5,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+EMIRATOS ÁRABES UNIDOS,Otros,29659724,104365751,28.4,FFAA,98.1,Tensión regional (Yemen),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ITALIA,UE OTAN,22785687,605122539,3.8,E. PRIVADA,11.3,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+TURQUÍA,OTAN (no UE),22525147,54810940,41.1,FFAA,67.5,Tensión (Kurdistán),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ESTONIA,UE OTAN,21917021,66382570,33.0,FFAA,100.0,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ESLOVAQUIA,UE OTAN,19058640,118002630,16.2,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+PORTUGAL,UE OTAN,16256939,4277170,380.1,FFAA,99.2,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ESTADOS UNIDOS,OTAN (no UE),16242201,145012098,11.2,E. PRIVADA,24.7,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+COREA DEL SUR,Otros,14146017,3200000,442.1,FFAA,99.5,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+SUECIA,UE OTAN,11328561,151706784,7.5,E. PRIVADA,15.3,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+OMÁN,Otros,10648340,9673769,110.1,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+RUMANIA,UE OTAN,10264233,27775196,37.0,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+AUSTRALIA,Otros,10179452,2293828,443.8,FFAA,99.7,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+FILIPINAS,Otros,9276911,32368200,28.7,FFAA,100.0,Tensión interna (Mindanao),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+SINGAPUR,Otros,8688163,31000000,28.0,FFAA,74.6,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BÉLGICA,UE OTAN,7474825,217074927,3.4,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+JAPÓN,Otros,7383000,5478000,134.8,FFAA,92.0,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+MARRUECOS,Otros,7009225,15771150,44.4,FFAA,100.0,Tensión (Sáhara Occidental),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+NORUEGA,OTAN (no UE),6960647,12555108,55.4,E. PRIVADA,0.5,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+FINLANDIA,UE OTAN,5694514,4187000,136.0,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BRASIL,Otros,5522900,3252659,169.8,FFAA,68.0,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+PAKISTÁN,Otros,5424388,930000,583.3,,,Tensión interna,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+SUIZA,Otros,5068864,6218400,81.5,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+KENIA,Otros,4084515,1168995,349.4,,,Tensión (Al-Shabaab),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+EGIPTO,Otros,3928925,2109718,186.2,FFAA,70.6,Tensión interna,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ARGELIA,Otros,3525942,,,,,Tensión regional,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+REPÚBLICA CHECA,UE OTAN,3477461,5082580,68.4,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+JORDANIA,Otros,3038631,427250,711.2,,,Tensión regional,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+REP. DOMINICANA,Otros,2151619,2438619,88.2,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+IRLANDA,UE no OTAN,2136331,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+GRECIA,UE OTAN,2015856,9083457,22.2,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+LETONIA,UE OTAN,1918900,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+MÉXICO,Otros,1842636,1607558,114.6,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+CHILE,Otros,1779935,1437200,123.8,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+COLOMBIA,Otros,1643755,1016180,161.8,FFAA,69.4,Post-conflicto,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ESLOVENIA,UE OTAN,1424239,6130014,23.2,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+AUSTRIA,UE no OTAN,1309260,80469355,1.6,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+SURINAM,Otros,1256650,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ISRAEL,Otros,1255384,,,E. PRIVADA,0,Conflicto armado activo,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BURKINA FASO,Otros,1101061,,,,,Conflicto armado activo,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+VIETNAM,Otros,1054827,38200000,2.8,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+GEORGIA,Otros,1050960,,,,,Tensión (Osetia/Abjasia),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+GHANA,Otros,1033845,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+PAISES BAJOS,UE OTAN,1004034,806577280,0.1,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+COSTA DE MARFIL,Otros,993891,,,,,Post-conflicto,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+GABÓN,Otros,925417,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+MALI,Otros,738296,10000000,7.4,,,Conflicto armado activo,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+SERBIA,Otros,715925,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+IRLANDA DEL NORTE,OTAN (no UE),689952,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+TAILANDIA,Otros,635451,1161656,54.7,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+RUANDA,Otros,580396,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+SENEGAL,Otros,511401,547360,93.4,,,Tensión (Casamance),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+KAZAJSTÁN,Otros,488018,754505000,0.1,,,Tensión interna,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BOTSUANA,Otros,451394,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+LITUANIA,UE OTAN,334795,21325701,1.6,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+TÚNEZ,Otros,314986,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+CATAR,Otros,288783,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+UZBEKISTÁN,Otros,286544,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ECUADOR,Otros,216521,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BULGARIA,UE OTAN,129200,18665045,0.7,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+AZERBAIYÁN,Otros,109449,2046477,5.3,,,Post-conflicto (Nagorno-Karabaj),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+POLINESIA FRANCESA,Otros,103277,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ERITREA,Otros,93663,1621228,5.8,,,Tensión regional,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+MALAWI,Otros,90754,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+CROACIA,UE OTAN,89804,1601744,5.6,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+TOGO,Otros,81635,,,,,Tensión interna,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+URUGUAY,Otros,68750,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+NUEVA ZELANDA,Otros,63166,520000,12.1,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BANGLADESH,Otros,46869,1417230,3.3,,,Tensión interna,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+NUEVA CALEDONIA,Otros,46767,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+PANAMÁ,Otros,29700,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+GROENLANDIA,Otros,27587,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+INDONESIA,Otros,20303,117123111,0.0,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ANDORRA,Otros,15308,1283328,1.2,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+R. UNIDO (GIBRALTAR),OTAN (no UE),8611,6737,127.8,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+DINAMARCA,UE OTAN,2200,10306766,0.0,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ISLANDIA,OTAN (no UE),708,210000,0.3,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ANGOLA,Otros,12,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I`;
+                
+                const lines = text.trim().split('\n');
+                const headers = lines[0].split(',');
+                
+                let totalExportado = 0;
+                let exportadoConflicto = 0;
+                let topPais = { name: '', amount: 0 };
+                let maxEuros = 0;
+                let minEuros = Infinity;
+
+                // Parse records
+                for (let i = 1; i < lines.length; i++) {
+                    // Handle quoted strings if any, though our CSV is simple
+                    const vals = lines[i].split(',');
+                    if (vals.length < 8) continue;
+                    
+                    const country = vals[0].trim();
+                    const importe = parseFloat(vals[2]) || 0;
+                    const cat = classifyConflict(vals[7].trim());
+
+                    if (importe > 0) {
+                        if (importe > maxEuros) maxEuros = importe;
+                        if (importe < minEuros) minEuros = importe;
+                        totalExportado += importe;
+                        
+                        if (cat === 'Conflicto armado activo' || cat === 'Tensión/crisis') {
+                            exportadoConflicto += importe;
+                        }
+
+                        if (importe > topPais.amount) {
+                            topPais = { name: country, amount: importe };
+                        }
+                    }
+
+                    exportData.push({
+                        pais_destino: country,
+                        bloque: vals[1],
+                        exportaciones_realizadas_euros: importe,
+                        exportaciones_autorizadas_euros: parseFloat(vals[3]) || 0,
+                        pct_autorizado_ejecutado: vals[4],
+                        usuario_final_principal: vals[5],
+                        pct_ffaa: vals[6],
+                        situacion_conflicto: vals[7],
+                        categoria: cat
+                    });
+                }
+
+                // Update KPIs
+                document.getElementById('kpi-total').innerText = formatEuro(totalExportado);
+                document.getElementById('kpi-paises').innerText = exportData.length;
+                document.getElementById('kpi-top-pais').innerText = topPais.name;
+                document.getElementById('kpi-top-valor').innerText = formatEuro(topPais.amount);
+                
+                const pctConflicto = (exportadoConflicto / totalExportado) * 100;
+                document.getElementById('kpi-conflicto').innerText = pctConflicto.toFixed(1) + '%';
+
+                // Render markers
+                renderMarkers(minEuros, maxEuros);
+                
+                // Build filters
+                buildFilters();
+
+            } catch (err) {
+                console.error("Error loading CSV: ", err);
+            }
+        }
+
+        function renderMarkers(minEuros, maxEuros) {
+            exportData.forEach(d => {
+                const coords = countryCoords[d.pais_destino];
+                if (!coords) {
+                    console.warn("No coords for:", d.pais_destino);
+                    return;
+                }
+
+                const catStyle = MAP_STYLES[d.categoria];
+                const radius = calcRadius(d.exportaciones_realizadas_euros, minEuros, maxEuros);
+
+                const marker = L.circleMarker(coords, {
+                    radius: radius,
+                    fillColor: catStyle.color,
+                    color: '#FFFFFF',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.7
+                });
+
+                // Tooltip (Hover)
+                marker.bindTooltip(`<b>${d.pais_destino}</b><br>${formatEuro(d.exportaciones_realizadas_euros)}`, {
+                    direction: 'top',
+                    className: 'custom-tooltip'
+                });
+
+                // Popup (Click)
+                const popupContent = `
+                    <div class="popup-title">${d.pais_destino}</div>
+                    <div class="popup-subtitle">${d.bloque || 'N/A'}</div>
+                    <div class="popup-row">
+                        <span class="popup-label">Exportado:</span>
+                        <span class="popup-value"><b>${formatEuro(d.exportaciones_realizadas_euros)}</b></span>
+                    </div>
+                    <div class="popup-row">
+                        <span class="popup-label">Autorizado:</span>
+                        <span class="popup-value">${formatEuro(d.exportaciones_autorizadas_euros)}</span>
+                    </div>
+                    <div class="popup-row">
+                        <span class="popup-label">% Ejecutado:</span>
+                        <span class="popup-value">${formatPercent(d.pct_autorizado_ejecutado)}</span>
+                    </div>
+                    <div class="popup-row" style="margin-top:8px;">
+                        <span class="popup-label">Usuario principal:</span>
+                        <span class="popup-value">${d.usuario_final_principal || '-'}</span>
+                    </div>
+                    <div class="popup-row">
+                        <span class="popup-label">% Fuerzas Armadas:</span>
+                        <span class="popup-value">${formatPercent(d.pct_ffaa)}</span>
+                    </div>
+                    <div class="popup-tag" style="background-color: ${catStyle.color}">
+                        ${d.situacion_conflicto || 'Sin clasificar'}
+                    </div>
+                `;
+                marker.bindPopup(popupContent);
+
+                // Store reference
+                marker.featureCategory = d.categoria;
+                markers.push(marker);
+
+                // Add to map
+                marker.addTo(map);
+            });
+        }
+
+        function buildFilters() {
+            const container = document.getElementById('filters');
+            
+            Object.keys(MAP_STYLES).forEach(cat => {
+                const style = MAP_STYLES[cat];
+                
+                const div = document.createElement('div');
+                div.className = 'filter-item';
+                div.onclick = (e) => {
+                    if (e.target.tagName !== 'INPUT') {
+                        const cb = div.querySelector('input');
+                        cb.checked = !cb.checked;
+                        updateFilters();
+                    }
+                };
+
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = true;
+                cb.value = cat;
+                cb.onclick = (e) => { e.stopPropagation(); updateFilters(); }
+
+                const colorIndicator = document.createElement('span');
+                colorIndicator.className = 'color-legend';
+                colorIndicator.style.backgroundColor = style.color;
+
+                const label = document.createElement('span');
+                label.innerText = cat;
+
+                div.appendChild(cb);
+                div.appendChild(colorIndicator);
+                div.appendChild(label);
+                container.appendChild(div);
+            });
+        }
+
+        function updateFilters() {
+            const checkboxes = document.querySelectorAll('.filter-item input[type="checkbox"]');
+            activeCategories.clear();
+            
+            checkboxes.forEach(cb => {
+                if (cb.checked) activeCategories.add(cb.value);
+            });
+
+            // Update map markers
+            markers.forEach(marker => {
+                if (activeCategories.has(marker.featureCategory)) {
+                    if (!map.hasLayer(marker)) {
+                        marker.addTo(map);
+                    }
+                } else {
+                    if (map.hasLayer(marker)) {
+                        marker.remove();
+                    }
+                }
+            });
+        }
+
+        // Initialize
+        loadData();
+
+    </script>
+</body>
+</html>

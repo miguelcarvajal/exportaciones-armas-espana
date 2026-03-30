@@ -1,0 +1,88 @@
+pais_destino,bloque,exportaciones_realizadas_euros,exportaciones_autorizadas_euros,pct_autorizado_ejecutado,usuario_final_principal,pct_ffaa,situacion_conflicto,periodo,fuente
+ALEMANIA,UE OTAN,575579408,1339665801,43.0,FFAA,90.8,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+FRANCIA,UE OTAN,338883721,906815456,37.4,FFAA,97.3,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+GRAN BRETAÑA,OTAN (no UE),184542838,2074598713,8.9,FFAA,70.2,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+UCRANIA,Otros,130093225,270787211,48.0,FFAA,88.3,Conflicto armado activo,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+LUXEMBURGO,UE OTAN,129212556,1600000,8075.8,FFAA,100.0,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+INDIA,Otros,84784796,7586419,1117.6,FFAA,88.8,Tensión (Cachemira),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BRUNEI,Otros,79483157,15000000,529.9,FFAA,100.0,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ARABIA SAUDÍ,Otros,50085790,198011474,25.3,FFAA,99.2,Tensión regional (Yemen),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+POLONIA,UE OTAN,39285187,283736640,13.8,FFAA,97.2,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+CANADÁ,OTAN (no UE),38525327,536404,7182.1,FFAA,94.5,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+EMIRATOS ÁRABES UNIDOS,Otros,29659724,104365751,28.4,FFAA,98.1,Tensión regional (Yemen),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ITALIA,UE OTAN,22785687,605122539,3.8,E. PRIVADA,11.3,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+TURQUÍA,OTAN (no UE),22525147,54810940,41.1,FFAA,67.5,Tensión (Kurdistán),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ESTONIA,UE OTAN,21917021,66382570,33.0,FFAA,100.0,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ESLOVAQUIA,UE OTAN,19058640,118002630,16.2,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+PORTUGAL,UE OTAN,16256939,4277170,380.1,FFAA,99.2,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ESTADOS UNIDOS,OTAN (no UE),16242201,145012098,11.2,E. PRIVADA,24.7,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+COREA DEL SUR,Otros,14146017,3200000,442.1,FFAA,99.5,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+SUECIA,UE OTAN,11328561,151706784,7.5,E. PRIVADA,15.3,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+OMÁN,Otros,10648340,9673769,110.1,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+RUMANIA,UE OTAN,10264233,27775196,37.0,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+AUSTRALIA,Otros,10179452,2293828,443.8,FFAA,99.7,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+FILIPINAS,Otros,9276911,32368200,28.7,FFAA,100.0,Tensión interna (Mindanao),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+SINGAPUR,Otros,8688163,31000000,28.0,FFAA,74.6,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BÉLGICA,UE OTAN,7474825,217074927,3.4,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+JAPÓN,Otros,7383000,5478000,134.8,FFAA,92.0,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+MARRUECOS,Otros,7009225,15771150,44.4,FFAA,100.0,Tensión (Sáhara Occidental),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+NORUEGA,OTAN (no UE),6960647,12555108,55.4,E. PRIVADA,0.5,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+FINLANDIA,UE OTAN,5694514,4187000,136.0,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BRASIL,Otros,5522900,3252659,169.8,FFAA,68.0,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+PAKISTÁN,Otros,5424388,930000,583.3,,,Tensión interna,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+SUIZA,Otros,5068864,6218400,81.5,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+KENIA,Otros,4084515,1168995,349.4,,,Tensión (Al-Shabaab),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+EGIPTO,Otros,3928925,2109718,186.2,FFAA,70.6,Tensión interna,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ARGELIA,Otros,3525942,,,,,Tensión regional,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+REPÚBLICA CHECA,UE OTAN,3477461,5082580,68.4,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+JORDANIA,Otros,3038631,427250,711.2,,,Tensión regional,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+REP. DOMINICANA,Otros,2151619,2438619,88.2,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+IRLANDA,UE no OTAN,2136331,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+GRECIA,UE OTAN,2015856,9083457,22.2,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+LETONIA,UE OTAN,1918900,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+MÉXICO,Otros,1842636,1607558,114.6,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+CHILE,Otros,1779935,1437200,123.8,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+COLOMBIA,Otros,1643755,1016180,161.8,FFAA,69.4,Post-conflicto,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ESLOVENIA,UE OTAN,1424239,6130014,23.2,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+AUSTRIA,UE no OTAN,1309260,80469355,1.6,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+SURINAM,Otros,1256650,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ISRAEL,Otros,1255384,,,E. PRIVADA,0,Conflicto armado activo,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BURKINA FASO,Otros,1101061,,,,,Conflicto armado activo,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+VIETNAM,Otros,1054827,38200000,2.8,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+GEORGIA,Otros,1050960,,,,,Tensión (Osetia/Abjasia),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+GHANA,Otros,1033845,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+PAISES BAJOS,UE OTAN,1004034,806577280,0.1,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+COSTA DE MARFIL,Otros,993891,,,,,Post-conflicto,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+GABÓN,Otros,925417,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+MALI,Otros,738296,10000000,7.4,,,Conflicto armado activo,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+SERBIA,Otros,715925,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+IRLANDA DEL NORTE,OTAN (no UE),689952,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+TAILANDIA,Otros,635451,1161656,54.7,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+RUANDA,Otros,580396,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+SENEGAL,Otros,511401,547360,93.4,,,Tensión (Casamance),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+KAZAJSTÁN,Otros,488018,754505000,0.1,,,Tensión interna,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BOTSUANA,Otros,451394,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+LITUANIA,UE OTAN,334795,21325701,1.6,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+TÚNEZ,Otros,314986,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+CATAR,Otros,288783,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+UZBEKISTÁN,Otros,286544,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ECUADOR,Otros,216521,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BULGARIA,UE OTAN,129200,18665045,0.7,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+AZERBAIYÁN,Otros,109449,2046477,5.3,,,Post-conflicto (Nagorno-Karabaj),1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+POLINESIA FRANCESA,Otros,103277,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ERITREA,Otros,93663,1621228,5.8,,,Tensión regional,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+MALAWI,Otros,90754,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+CROACIA,UE OTAN,89804,1601744,5.6,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+TOGO,Otros,81635,,,,,Tensión interna,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+URUGUAY,Otros,68750,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+NUEVA ZELANDA,Otros,63166,520000,12.1,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+BANGLADESH,Otros,46869,1417230,3.3,,,Tensión interna,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+NUEVA CALEDONIA,Otros,46767,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+PANAMÁ,Otros,29700,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+GROENLANDIA,Otros,27587,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+INDONESIA,Otros,20303,117123111,0.0,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ANDORRA,Otros,15308,1283328,1.2,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+R. UNIDO (GIBRALTAR),OTAN (no UE),8611,6737,127.8,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+DINAMARCA,UE OTAN,2200,10306766,0.0,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ISLANDIA,OTAN (no UE),708,210000,0.3,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
+ANGOLA,Otros,12,,,,,Sin conflicto registrado,1S 2024,Secretaría de Estado de Comercio - Informe semestral 2024-I
